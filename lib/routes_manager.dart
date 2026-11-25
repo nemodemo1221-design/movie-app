@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-import 'ui/home/screens/home_screen.dart';
 import 'ui/onboarding/screens/on_boardding_screen.dart';
 
 class RoutesManager {
@@ -15,7 +13,6 @@ class RoutesManager {
   static final Map<String, WidgetBuilder> routes = {
     onboarding: (_) => const OnBoarddingScreen(),
     login: (_) => const _PlaceholderPage(title: 'Login'),
-    home: (_) => const HomeScreen(),
   };
 }
 

@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:movie_app/Profile/profile_screen.dart';
 import 'package:movie_app/colors/app_colors.dart';
 import 'package:movie_app/screens/forget_password_screen.dart';
 import 'package:movie_app/screens/login_screen.dart';
 import 'package:movie_app/screens/register_screen.dart';
-
-void main() {
-  runApp(const MyApp());
-}
-
 import 'routes_manager.dart';
+
 
 void main() {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -37,11 +34,11 @@ class _MyAppState extends State<MyApp> {
       FlutterNativeSplash.remove();
     });
   }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      routes: RoutesManager.routes,
-      initialRoute: RoutesManager.initialRoute,
       title: 'Movie App',
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -57,11 +54,13 @@ class _MyAppState extends State<MyApp> {
           iconTheme: IconThemeData(color: AppColors.yellow),
         ),
       ),
-      initialRoute: ForgetPasswordScreen.routeName,
+      initialRoute: "profile",
       routes: {
+        ...RoutesManager.routes,
         LoginScreen.routeName: (_) => const LoginScreen(),
         RegisterScreen.routeName: (_) => const RegisterScreen(),
         ForgetPasswordScreen.routeName: (_) => const ForgetPasswordScreen(),
+        "profile":(_)=>const ProfileScreen(),
       },
     );
   }
