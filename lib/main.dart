@@ -1,5 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:movie_app/colors/app_colors.dart';
+import 'package:movie_app/screens/forget_password_screen.dart';
+import 'package:movie_app/screens/login_screen.dart';
+import 'package:movie_app/screens/register_screen.dart';
+
+void main() {
+  runApp(const MyApp());
+}
 
 import 'routes_manager.dart';
 
@@ -34,6 +42,27 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       routes: RoutesManager.routes,
       initialRoute: RoutesManager.initialRoute,
+      title: 'Movie App',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: AppColors.black,
+        colorScheme: const ColorScheme.dark(
+          primary: AppColors.yellow,
+          surface: AppColors.grey,
+          error: AppColors.red,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          iconTheme: IconThemeData(color: AppColors.yellow),
+        ),
+      ),
+      initialRoute: ForgetPasswordScreen.routeName,
+      routes: {
+        LoginScreen.routeName: (_) => const LoginScreen(),
+        RegisterScreen.routeName: (_) => const RegisterScreen(),
+        ForgetPasswordScreen.routeName: (_) => const ForgetPasswordScreen(),
+      },
     );
   }
 }
