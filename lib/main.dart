@@ -4,8 +4,10 @@ import 'package:movie_app/Profile/profile_screen.dart';
 import 'package:movie_app/colors/app_colors.dart';
 import 'package:movie_app/screens/forget_password_screen.dart';
 import 'package:movie_app/screens/login_screen.dart';
+import 'package:movie_app/screens/profile_screen.dart' as user_profile;
 import 'package:movie_app/screens/register_screen.dart';
 import 'routes_manager.dart';
+import 'screens/browse_screen.dart';
 
 
 void main() {
@@ -54,13 +56,16 @@ class _MyAppState extends State<MyApp> {
           iconTheme: IconThemeData(color: AppColors.yellow),
         ),
       ),
-      initialRoute: "profile",
+      initialRoute: BrowseScreen.routeName,
       routes: {
         ...RoutesManager.routes,
         LoginScreen.routeName: (_) => const LoginScreen(),
         RegisterScreen.routeName: (_) => const RegisterScreen(),
         ForgetPasswordScreen.routeName: (_) => const ForgetPasswordScreen(),
-        "profile":(_)=>const ProfileScreen(),
+        BrowseScreen.routeName: (_) => const BrowseScreen(),
+        user_profile.ProfileScreen.routeName: (_) =>
+            const user_profile.ProfileScreen(),
+        "profile": (_) => const ProfileScreen(),
       },
     );
   }
