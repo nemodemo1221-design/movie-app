@@ -43,8 +43,10 @@ Connected the Search tab to a movie search screen matching the supplied referenc
 
 - `dart format` formatted the changed Dart files; the command then exited because Dart could not update its telemetry session file in the user profile.
 - `dart analyze` reported `No issues found`; it then returned the same telemetry file access error.
+- Built and installed a Debug APK on the Pixel 9 emulator. The app loaded Home movie posters after the emulator was restarted with working DNS. Before that, the emulator could ping `8.8.8.8` but could not resolve either YTS hostname; the host computer resolved and reached the API successfully.
 - No tests were added or run.
 
 ## Known limitations / follow-ups
 
 - Movie details are not available yet; selecting a poster shows the existing informational toast pattern.
+- The original timeout was caused by DNS resolution failing inside the Android emulator, despite IP connectivity. Restarting that emulator with DNS servers restored hostname resolution.
