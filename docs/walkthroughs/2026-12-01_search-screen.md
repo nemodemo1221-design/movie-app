@@ -22,7 +22,7 @@ Connected the Search tab to a movie search screen matching the supplied referenc
 
 ## API changes
 
-- Reuses the existing `GET https://yts.pw/api/v2/list_movies.json` endpoint through `HomeRemoteDataSource.searchMovies`; no endpoint or Postman collection was added.
+- Uses `GET https://movies-api.accel.li/api/v2/list_movies.json` through `HomeRemoteDataSource.searchMovies`. The previous YTS host returned a migration notice with a sunset date that has passed; the replacement endpoint was confirmed to return `status: ok` for a Marvel query.
 
 ## Widgets
 

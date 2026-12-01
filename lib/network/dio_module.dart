@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 class DioModule {
   const DioModule._();
 
-  static const String baseUrl = 'https://yts.pw/api/v2/';
+  static const String baseUrl = 'https://movies-api.accel.li/api/v2/';
 
   static Dio createClient({String? overrideBaseUrl}) {
     return Dio(
