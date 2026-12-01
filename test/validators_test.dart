@@ -44,7 +44,10 @@ void main() {
 
   group('AppValidators.validateConfirmPassword', () {
     test('returns error when empty or mismatched', () {
-      expect(AppValidators.validateConfirmPassword('', 'StrongPass1!'), isNotNull);
+      expect(
+        AppValidators.validateConfirmPassword('', 'StrongPass1!'),
+        isNotNull,
+      );
       expect(
         AppValidators.validateConfirmPassword('Different1!', 'StrongPass1!'),
         isNotNull,

@@ -40,10 +40,7 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
       decoration: BoxDecoration(
         color: AppColors.black,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: AppColors.yellow,
-          width: 1.5,
-        ),
+        border: Border.all(color: AppColors.yellow, width: 1.5),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

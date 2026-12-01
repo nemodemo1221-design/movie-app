@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:movie_app/Profile/Profile_data.dart';
+import 'package:movie_app/Profile/profile_data.dart';
 import 'package:movie_app/Profile/widgets/avatar_picker_sheet.dart';
 import 'package:movie_app/Profile/widgets/profile_action_button.dart';
 import 'package:movie_app/Profile/widgets/profile_text_field.dart';

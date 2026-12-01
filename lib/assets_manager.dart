@@ -1,9 +1,10 @@
-/// Paths for image assets bundled with the app.
 class AssetsManager {
   const AssetsManager._();
 
   static const String appLogo = 'assets/images/app-logo.png';
   static const String appLogoAndroid12 = 'assets/images/app-logo-android12.png';
+  static const String availableNow = 'assets/images/available-now.png';
+  static const String watchNow = 'assets/images/watch-now.png';
 
   static const String avatar1 = 'assets/images/avatar 1.png';
   static const String avatar2 = 'assets/images/avatar  2.png';
@@ -24,9 +25,10 @@ class AssetsManager {
   static const String homeIcon = 'assets/images/home.svg';
   static const String lebanonFlag = 'assets/images/LR.svg';
   static const String nameLogo = 'assets/images/name-logo.svg';
-  static const String onboardingBackground =  'assets/images/onboarding-background.png';
-  static const String onboardingBackground2 =  'assets/images/onboarding2.png';
-  static const String onboardingBackground3 =  'assets/images/onboarding3.png';
+  static const String onboardingBackground =
+      'assets/images/onboarding-background.png';
+  static const String onboardingBackground2 = 'assets/images/onboarding2.png';
+  static const String onboardingBackground3 = 'assets/images/onboarding3.png';
   static const String onboardingBackground4 = 'assets/images/onboardeng4.png';
   static const String onboardingBackground5 = 'assets/images/onboardeng5.png';
   static const String onboardingBackground6 = 'assets/images/onboardeng6.png';

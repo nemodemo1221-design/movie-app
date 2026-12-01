@@ -45,7 +45,7 @@ class OnboardingBottomSheet extends StatelessWidget {
               step.description,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: AppColors.white.withOpacity(0.75),
+                color: AppColors.white.withValues(alpha: 0.75),
                 fontSize: 12,
                 height: 1.25,
               ),
