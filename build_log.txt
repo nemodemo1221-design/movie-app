@@ -1,0 +1,17 @@
+﻿Running Gradle task 'assembleDebug'...                          
+flutter : WARNING: Your Android app project: app located at: D:\movie-app\android\app\build.gradle.kts
+At line:1 char:159
++ ... cation d:\movie-app; $output = flutter build apk --debug 2>&1; $outpu ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Your A...uild.gradle.kts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: 
+https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+Note: C:\Users\Mohamed\AppData\Local\Pub\Cache\hosted\pub.dev\cloud_firestore-7.2.0\android\src\main\java\io\flutter\pl
+ugins\firebase\firestore\utils\PipelineStageHandlers.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Running Gradle task 'assembleDebug'...                            173.5s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
