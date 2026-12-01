@@ -1,16 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:movie_app/colors/app_colors.dart';
-
-class NavTabItem {
-  final String label;
-  final String iconPath;
-
-  const NavTabItem({
-    required this.label,
-    required this.iconPath,
-  });
-}
+import 'package:movie_app/core/constants/app_colors.dart';
+import 'package:movie_app/models/nav_tab_item.dart';
 
 class AppBottomNavBar extends StatelessWidget {
   final List<NavTabItem> items;
