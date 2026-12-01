@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:movie_app/colors/app_colors.dart';
+import 'package:movie_app/core/constants/app_colors.dart';
 
 class TabPlaceholderPage extends StatelessWidget {
   final String title;

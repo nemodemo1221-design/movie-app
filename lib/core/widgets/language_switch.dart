@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:movie_app/colors/app_colors.dart';
+import 'package:movie_app/core/constants/app_colors.dart';
+import 'package:movie_app/core/constants/assets_manager.dart';
+import 'package:movie_app/core/widgets/flag_item.dart';
 
 class LanguageSwitch extends StatefulWidget {
   final bool initialIsEnglish;
@@ -48,56 +49,18 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _FlagItem(
-            assetPath: 'assets/images/LR.svg',
+          FlagItem(
+            assetPath: AssetsManager.lebanonFlag,
             isSelected: _isEnglish,
             onTap: () => _selectLanguage(true),
           ),
           const SizedBox(width: 12),
-          _FlagItem(
-            assetPath: 'assets/images/EG.svg',
+          FlagItem(
+            assetPath: AssetsManager.egyptFlag,
             isSelected: !_isEnglish,
             onTap: () => _selectLanguage(false),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _FlagItem extends StatelessWidget {
-  final String assetPath;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _FlagItem({
-    required this.assetPath,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: isSelected ? AppColors.yellow : Colors.transparent,
-            width: 2.5,
-          ),
-        ),
-        child: ClipOval(
-          child: SvgPicture.asset(
-            assetPath,
-            width: 26,
-            height: 26,
-            fit: BoxFit.cover,
-          ),
-        ),
       ),
     );
   }
