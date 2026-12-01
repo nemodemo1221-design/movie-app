@@ -1,15 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:movie_app/Profile/profile_screen.dart';
-import 'package:movie_app/colors/app_colors.dart';
+import 'package:movie_app/core/constants/app_colors.dart';
+import 'package:movie_app/core/constants/assets_manager.dart';
+import 'package:movie_app/cubits/browse_cubit.dart';
+import 'package:movie_app/features/home/presentation/home/view/home_page.dart';
+import 'package:movie_app/features/home/presentation/search/view/search_page.dart';
+import 'package:movie_app/models/nav_tab_item.dart';
 import 'package:movie_app/navigation/app_bottom_nav_bar.dart';
-import 'package:movie_app/screens/tab_placeholder_page.dart';
+import 'package:movie_app/repositories/movie_repository.dart';
+import 'package:movie_app/screens/browse/browse_screen.dart';
+import 'package:movie_app/screens/profile/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
+  static const String routeName = '/home';
+
   final int initialIndex;
+  final MovieRepository? browseRepository;
 
   const MainScreen({
     super.key,
     this.initialIndex = 0,
+    this.browseRepository,
   });
 
   @override
@@ -18,34 +28,27 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   static const List<NavTabItem> _navItems = [
-    NavTabItem(label: 'Home', iconPath: 'assets/images/home.svg'),
-    NavTabItem(label: 'Search', iconPath: 'assets/images/search .svg'),
-    NavTabItem(label: 'Explore', iconPath: 'assets/images/explore.svg'),
-    NavTabItem(label: 'Profile', iconPath: 'assets/images/Profiel.svg'),
+    NavTabItem(label: 'Home', iconPath: AssetsManager.homeIcon),
+    NavTabItem(label: 'Search', iconPath: AssetsManager.searchIcon),
+    NavTabItem(label: 'Explore', iconPath: AssetsManager.exploreIcon),
+    NavTabItem(label: 'Profile', iconPath: AssetsManager.profileImage),
   ];
 
   late int _selectedIndex;
-
-  late final List<Widget> _pages = [
-    TabPlaceholderPage(
-      title: _navItems[0].label,
-      iconPath: 'assets/images/Empty.png',
-    ),
-    TabPlaceholderPage(
-      title: _navItems[1].label,
-      iconPath: 'assets/images/Empty.png',
-    ),
-    TabPlaceholderPage(
-      title: _navItems[2].label,
-      iconPath: 'assets/images/Empty.png',
-    ),
-    const ProfileScreen(),
-  ];
+  late final BrowseCubit _browseCubit;
 
   @override
   void initState() {
     super.initState();
     _selectedIndex = widget.initialIndex.clamp(0, _navItems.length - 1);
+    _browseCubit = BrowseCubit(repository: widget.browseRepository)
+      ..fetchMovies();
+  }
+
+  @override
+  void dispose() {
+    _browseCubit.close();
+    super.dispose();
   }
 
   void _onTabSelected(int index) {
@@ -55,13 +58,31 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
+  void _onSeeMoreGenre(String genre) {
+    _browseCubit.selectGenre(genre);
+    _onTabSelected(2);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.black,
+      extendBody: true,
+      backgroundColor: AppColors.darkBlack,
       body: IndexedStack(
         index: _selectedIndex,
-        children: _pages,
+        children: [
+          HomePage(
+            isActive: _selectedIndex == 0,
+            onSeeMoreGenre: _onSeeMoreGenre,
+          ),
+          const SearchPage(),
+          BrowseScreen(
+            cubit: _browseCubit,
+            repository: widget.browseRepository,
+            showBottomNavBar: false,
+          ),
+          const ProfileScreen(showBottomNavBar: false),
+        ],
       ),
       bottomNavigationBar: AppBottomNavBar(
         items: _navItems,
