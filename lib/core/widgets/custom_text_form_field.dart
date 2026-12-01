@@ -50,10 +50,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       onChanged: widget.onChanged,
       onFieldSubmitted: widget.onFieldSubmitted,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      style: const TextStyle(
-        color: AppColors.white,
-        fontSize: 16,
-      ),
+      style: const TextStyle(color: AppColors.white, fontSize: 16),
       cursorColor: AppColors.yellow,
       decoration: InputDecoration(
         filled: true,
@@ -64,10 +61,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           fontSize: 16,
           fontWeight: FontWeight.w400,
         ),
-        errorStyle: const TextStyle(
-          color: AppColors.red,
-          fontSize: 12,
-        ),
+        errorStyle: const TextStyle(color: AppColors.red, fontSize: 12),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 18,

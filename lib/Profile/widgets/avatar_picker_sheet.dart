@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movie_app/Profile/Profile_data.dart';
+import 'package:movie_app/Profile/profile_data.dart';
 import 'package:movie_app/colors/app_colors.dart';
 
 class AvatarPickerSheet extends StatelessWidget {

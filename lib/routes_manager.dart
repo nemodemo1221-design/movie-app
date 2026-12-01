@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
-import 'ui/onboarding/screens/on_boardding_screen.dart';
+import 'package:movie_app/navigation/main_screen.dart';
+import 'package:movie_app/screens/login_screen.dart';
+import 'package:movie_app/ui/onboarding/screens/on_boardding_screen.dart';
+
+final RouteObserver<ModalRoute<void>> appRouteObserver =
+    RouteObserver<ModalRoute<void>>();
 
 class RoutesManager {
   RoutesManager._();
@@ -8,24 +13,11 @@ class RoutesManager {
   static const String login = '/login';
   static const String home = '/home';
 
-  static const String initialRoute = onboarding;
+  static const String initialRoute = home;
 
   static final Map<String, WidgetBuilder> routes = {
     onboarding: (_) => const OnBoarddingScreen(),
-    login: (_) => const _PlaceholderPage(title: 'Login'),
+    login: (_) => const LoginScreen(),
+    home: (_) => const MainScreen(),
   };
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(child: Text('$title screen')),
-    );
-  }
 }

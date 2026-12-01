@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:movie_app/Profile/profile_screen.dart';
 import 'package:movie_app/colors/app_colors.dart';
+import 'package:movie_app/core/services/toaster.dart';
+import 'package:movie_app/di/injection.dart';
 import 'package:movie_app/screens/forget_password_screen.dart';
 import 'package:movie_app/screens/login_screen.dart';
 import 'package:movie_app/screens/register_screen.dart';
-import 'routes_manager.dart';
 
+import 'routes_manager.dart';
 
 void main() {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  configureDependencies();
 
   runApp(const MyApp());
 
@@ -30,19 +33,19 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
-      FlutterNativeSplash.remove();
-    });
+    Future.delayed(const Duration(seconds: 3), FlutterNativeSplash.remove);
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: getIt<Toaster>().messengerKey,
+      navigatorObservers: [appRouteObserver],
       title: 'Movie App',
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: AppColors.black,
+        scaffoldBackgroundColor: AppColors.darkBlack,
         colorScheme: const ColorScheme.dark(
           primary: AppColors.yellow,
           surface: AppColors.grey,
@@ -54,13 +57,13 @@ class _MyAppState extends State<MyApp> {
           iconTheme: IconThemeData(color: AppColors.yellow),
         ),
       ),
-      initialRoute: "profile",
+      initialRoute: RoutesManager.initialRoute,
       routes: {
         ...RoutesManager.routes,
         LoginScreen.routeName: (_) => const LoginScreen(),
         RegisterScreen.routeName: (_) => const RegisterScreen(),
         ForgetPasswordScreen.routeName: (_) => const ForgetPasswordScreen(),
-        "profile":(_)=>const ProfileScreen(),
+        'profile': (_) => const ProfileScreen(),
       },
     );
   }

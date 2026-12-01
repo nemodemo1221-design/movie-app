@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:movie_app/Profile/Profile_data.dart';
 import 'package:movie_app/colors/app_colors.dart';
+import 'package:movie_app/Profile/profile_data.dart';
 
 class ProfileScreen extends StatefulWidget {
   final ProfileData profileData;
@@ -18,14 +17,6 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-  int _selectedNavIndex = 3;
-
-  static const List<String> _navIcons = [
-    'assets/images/home.svg',
-    'assets/images/search .svg',
-    'assets/images/explore.svg',
-    'assets/images/Profiel.svg',
-  ];
 
   @override
   void initState() {
@@ -57,7 +48,6 @@ class _ProfileScreenState extends State<ProfileScreen>
           ),
         ],
       ),
-      bottomNavigationBar: _buildBottomNavBar(),
     );
   }
 
@@ -66,6 +56,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       color: AppColors.grey,
       child: SafeArea(
         bottom: false,
+          top: false,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -224,41 +215,6 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  Widget _buildBottomNavBar() {
-    return SafeArea(
-      top: false,
-      child: Container(
-        height: 60,
-        margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-        decoration: BoxDecoration(
-          color: AppColors.grey,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: List.generate(_navIcons.length, (index) {
-            final isSelected = _selectedNavIndex == index;
-            return IconButton(
-              onPressed: () {
-                setState(() {
-                  _selectedNavIndex = index;
-                });
-              },
-              icon: SvgPicture.asset(
-                _navIcons[index],
-                width: 24,
-                height: 24,
-                colorFilter: ColorFilter.mode(
-                  isSelected ? AppColors.yellow : AppColors.white,
-                  BlendMode.srcIn,
-                ),
-              ),
-            );
-          }),
-        ),
-      ),
-    );
-  }
 }
 
 class _ProfileStatColumn extends StatelessWidget {
